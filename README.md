@@ -34,7 +34,7 @@ Thanks to everyone who has used the project and contributed. 💙
 | Device | Model | Fingerprint |
 | :--- | :--- | :--- |
 | Samsung Galaxy A22 | SM-A225F | Sidemount-FP |
-| Samsung Galaxy Note 20 Ultra 4G | SM-N085F | FOD |
+| Samsung Galaxy Note 20 Ultra 4G | SM-N985F | FOD |
 | Samsung Galaxy A12s | SM-A127F | Sidemount-FP |
 | Samsung Galaxy A06 4G | SM-A065F | Sidemount-FP |
 
