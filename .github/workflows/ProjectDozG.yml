@@ -160,11 +160,11 @@ on:
         default: "False"
 
       SUPER_SIZE_BYTES:
-        description: "Real super partition size in bytes (for user keep it blank , staff only"
+        description: "Real super partition size in bytes [ SM-A127X Only ] (for user keep it blank , staff only)"
         required: false
 
       CREATE_FLASHABLE_ZIP:
-        description: "Create flashable zip using the installer"
+        description: "Create flashable zip using the installer [ SM-A127X Only ]"
         required: true
         type: choice
         options:
