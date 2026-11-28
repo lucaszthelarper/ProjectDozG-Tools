@@ -1,0 +1,4 @@
+id=side_fingerprint
+name=Side fingerprint patch
+author=Dai-doz
+description=Patches framework, SystemUI and SecSettings for side fingerprint.

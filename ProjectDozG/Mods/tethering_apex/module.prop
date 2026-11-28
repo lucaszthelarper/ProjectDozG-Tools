@@ -1,0 +1,4 @@
+id=tethering_apex
+name=Tethering APEX mod
+author=Dai-doz
+description=Replaces the tethering APEX for kernels below 5.10.

@@ -1,0 +1,4 @@
+id=signature
+name=Platform signature spoof
+author=salvogiangri, ata-kaner, Dai-doz
+description=Allows system apps to be signed with a custom platform certificate.

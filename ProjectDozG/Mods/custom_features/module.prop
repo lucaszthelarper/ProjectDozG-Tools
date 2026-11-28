@@ -1,0 +1,4 @@
+id=custom_features
+name=Custom features
+author=Dai-doz, tui2019, LineageOS contributors
+description=Adds build prop tweaks, the OTA updater and custom floating features.

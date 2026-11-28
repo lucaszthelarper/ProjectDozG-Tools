@@ -1,0 +1,4 @@
+id=secure_folder
+name=Secure Folder patch
+author=Dai-doz
+description=Patches DarManagerService to enable Secure Folder.

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="ProjectDozG/logo/ProjectDozG.jpg" alt="ProjectDozG Logo" width="600" />
+![PDozG Logo](readme-res/logo/logo.jpg)
 
 # ProjectDozG
 
@@ -92,6 +92,18 @@ bash run.sh <STOCK_DEVICE> <TARGET_DEVICE> <USE_UI_8_TETHERING_APEX> <OUTPUT_FIL
 
 ---
 
+### 4. Notes
+
+- Please use 5.10 for Android 17 + [ OneUI 9 + ] and 4.19 for android 14 - 16.2 [ OneUI 6 - OneUI 8.5 ] , in fact you can use 5.10 for OneUI 6 - 8.5
+
+- Use latest Kernel file , and 5.10 flash via odin , 4.19 flash via custom recovery
+
+- Known limit ,that flashable zip - super.img build only available for SM-A127 also this tools only support exynos so any base device with mediatek your device won't boot up !
+
+- If OneUI 8.5 build not booting please use this [custom vendor](https://github.com/Dai-doz/android_vendor_a12snsxx/releases/download/A127FXXSDDXJ5/vendor.img) 
+
+- Switch to 4.19 ? remember flash this stock [DTBO](https://t.me/folkvalleyfiles/17)
+
 <details>
 <summary><b>🙏 Credits & Acknowledgements</b></summary>
 
@@ -125,6 +137,10 @@ This project is licensed under the **GNU GPL v3** — see the [LICENSE](LICENSE)
 | [erofs-utils](https://github.com/sekaiacg/erofs-utils) | GPL-2.0 / Apache-2.0 |
 | [platform_build](https://android.googlesource.com/platform/build) | Apache License 2.0 |
 | [e2fsprogs](https://github.com/tytso/e2fsprogs) | GPL-2.0 / LGPL-2.1 |
+| [5.10 Kernel Repository](https://github.com/rsuntk/android_kernel_samsung_a12s-5.10) | Linux Kernel license |
+| [4.19 Kernel Repository](https://github.com/ProjectDozG/android_kernel_samsung_a12s) | Linux Kernel license  |
+| [5.10 vendor Repository](https://github.com/rsuntk/a12s-510_vendor) | No license |
+| [4.19 vendor Repository](https://github.com/Dai-doz/android_vendor_a12snsxx) | No license  |
 
 </details>
 

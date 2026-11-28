@@ -1,0 +1,4 @@
+id=sdhms
+name=Device Health Manager Service
+author=Dai-doz
+description=Replaces Samsung Device Health Manager Service with the alternative app.

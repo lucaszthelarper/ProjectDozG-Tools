@@ -1,0 +1,4 @@
+id=vndk
+name=VNDK fix
+author=Dai-doz, SN-Abdullah-Al-Noman
+description=Adds the matching VNDK APEX files.

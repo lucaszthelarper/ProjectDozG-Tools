@@ -20,12 +20,12 @@ on:
       TARGET_DEVICE:
         description: "TARGET_DEVICE_MODEL."
         required: true
-        default: "SM-A346E"
+        default: "SM-A176B"
 
       TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK:
         description: "Input target device CSC code or direct download link."
         required: true
-        default: "BKD"
+        default: "XXV"
 
       TARGET_FW_VERSION:
         description: "Specific Samsung firmware version (PDA/CSC/MODEM) OR (AP/CSC/CP)"
@@ -86,15 +86,6 @@ on:
           - "False"
         default: "False"
 
-      PATCH_LIBS:
-        description: "Patch libs for 64bit only ROM [Convert 64 to 32/64]"
-        required: true
-        type: choice
-        options:
-          - "True"
-          - "False"
-        default: "True"
-
       ADD_CHINA_SMART_MANAGER:
         description: "Add china smart manager (True/False)"
         required: true
@@ -115,15 +106,6 @@ on:
 
       ADD_CUSTOM_FEATURES:
         description: "Add samsung custom features (True/False)"
-        required: true
-        type: choice
-        options:
-          - "True"
-          - "False"
-        default: "True"
-
-      PATCH_KNOX_GUARD:
-        description: "Patch Samsung KnoxGuard / 3010 (True/False)"
         required: true
         type: choice
         options:
@@ -219,6 +201,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          lfs: true
 
       - name: Set variables
         run: |
@@ -231,7 +214,7 @@ jobs:
           echo "OUT_DIR=$(pwd)/OUT" | tee -a "$GITHUB_ENV"
           echo "WORK_DIR=$(pwd)/WORK" | tee -a "$GITHUB_ENV"
           echo "DEVICES_DIR=$(pwd)/platform" | tee -a "$GITHUB_ENV"
-          echo "APKTOOL=$(pwd)/bin/java/apktool.jar" | tee -a "$GITHUB_ENV"
+          echo "APKTOOL=$(pwd)/external-bin/java/apktool.jar" | tee -a "$GITHUB_ENV"
 
           echo "DEBLOAT_ROM=${{ inputs.DEBLOAT_ROM }}" | tee -a "$GITHUB_ENV"
           echo "DEBLOAT_SAMSUNG_BIXBY=${{ inputs.DEBLOAT_SAMSUNG_BIXBY }}" | tee -a "$GITHUB_ENV"
@@ -239,13 +222,11 @@ jobs:
           echo "USE_UI_8_TETHERING_APEX=${{ inputs.USE_UI_8_TETHERING_APEX }}" | tee -a "$GITHUB_ENV"
           echo "SETTINGS_MOD=${{ inputs.SETTINGS_MOD }}" | tee -a "$GITHUB_ENV"
           echo "SETUPWIZARD_MOD=${{ inputs.SETUPWIZARD_MOD }}" | tee -a "$GITHUB_ENV"
-          echo "PATCH_LIBS=${{ inputs.PATCH_LIBS }}" | tee -a "$GITHUB_ENV"
           echo "ADD_CHINA_SMART_MANAGER=${{ inputs.ADD_CHINA_SMART_MANAGER }}" | tee -a "$GITHUB_ENV"
           echo "ADD_SAMSUNG_FLAGSHIP_APPS=${{ inputs.ADD_SAMSUNG_FLAGSHIP_APPS }}" | tee -a "$GITHUB_ENV"
           echo "ADD_CUSTOM_FEATURES=${{ inputs.ADD_CUSTOM_FEATURES }}" | tee -a "$GITHUB_ENV"
           echo "PATCH_FLAG_SECURE=${{ inputs.PATCH_FLAG_SECURE }}" | tee -a "$GITHUB_ENV"
           echo "PATCH_SECURE_FOLDER=${{ inputs.PATCH_SECURE_FOLDER }}" | tee -a "$GITHUB_ENV"
-          echo "PATCH_KNOX_GUARD=${{ inputs.PATCH_KNOX_GUARD }}" | tee -a "$GITHUB_ENV"
           echo "PATCH_BLUETOOTH_LIBRARY=${{ inputs.PATCH_BLUETOOTH_LIBRARY }}" | tee -a "$GITHUB_ENV"
           echo "PATCH_SIDE_FINGERPRINT=${{ inputs.PATCH_SIDE_FINGERPRINT }}" | tee -a "$GITHUB_ENV"
 
@@ -349,12 +330,20 @@ jobs:
               DEBLOAT_SAMSUNG_DEX_APPS "$FIRM_DIR"
           fi
 
-      - name: Patch 32-Bit HALs - ${{ inputs.PATCH_LIBS }}
+      - name: Patch 32-Bit HALs
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
 
-          if [ "$PATCH_LIBS" = "True" ]; then
+          TARGET_ROM_CPU_ABILIST="$(GET_PROP "$FIRM_DIR" "system" "ro.system.product.cpu.abilist")"
+          if [ -z "$TARGET_ROM_CPU_ABILIST" ]; then
+              TARGET_ROM_CPU_ABILIST="$(GET_PROP "$FIRM_DIR" "product" "ro.product.cpu.abilist")"
+          fi
+
+          if [ "$TARGET_ROM_CPU_ABILIST" = "arm64-v8a" ]; then
+              echo "TARGET ROM CPU ABI: $TARGET_ROM_CPU_ABILIST - applying 32-bit HALs patch."
               PATCH_32BIT_HALS "$FIRM_DIR"
+          else
+              echo "TARGET ROM CPU ABI: $TARGET_ROM_CPU_ABILIST - skipping 32-bit HALs patch."
           fi
 
       - name: Apply stock device configuration
@@ -401,12 +390,12 @@ jobs:
          source "$(pwd)/scripts/ProjectDozG.sh"
 
          if [ "$SETTINGS_MOD" = "True" ]; then
-           declare -F PATCH_SEC_SETTINGS >/dev/null || { echo "::error::PATCH_SEC_SETTINGS missing in scripts/ProjectDozG.sh"; exit 1; }
+           declare -F PATCH_SEC_SETTINGS >/dev/null || { echo "::error::PATCH_SEC_SETTINGS missing after sourcing scripts/ProjectDozG.sh"; exit 1; }
            PATCH_SEC_SETTINGS "$FIRM_DIR"
          fi
 
          if [ "$SETUPWIZARD_MOD" = "True" ]; then
-           declare -F PATCH_SEC_SETUPWIZARD >/dev/null || { echo "::error::PATCH_SEC_SETUPWIZARD missing in scripts/ProjectDozG.sh"; exit 1; }
+           declare -F PATCH_SEC_SETUPWIZARD >/dev/null || { echo "::error::PATCH_SEC_SETUPWIZARD missing after sourcing scripts/ProjectDozG.sh"; exit 1; }
            PATCH_SEC_SETUPWIZARD "$FIRM_DIR"
          fi
 
@@ -414,10 +403,8 @@ jobs:
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
 
-          if [ "$PATCH_FLAG_SECURE" = "True" ] || [ "$PATCH_SECURE_FOLDER" = "True" ] || [ "$PATCH_KNOX_GUARD" = "True" ] || [ "$PATCH_SIDE_FINGERPRINT" = "True" ] || [ "$ADD_CHINA_SMART_MANAGER" = "True" ] || [ "$ADD_SAMSUNG_FLAGSHIP_APPS" = "True" ]; then
-              INSTALL_FRAMEWORK "$APKTOOL" "$FIRM_DIR/system/system/framework/framework-res.apk"
-              DECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$FIRM_DIR/system/system/framework/services.jar" "$WORK_DIR"
-          fi
+          INSTALL_FRAMEWORK "$APKTOOL" "$FIRM_DIR/system/system/framework/framework-res.apk"
+          DECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$FIRM_DIR/system/system/framework/services.jar" "$WORK_DIR"
 
           if [ "$PATCH_FLAG_SECURE" = "True" ]; then
               PATCH_FLAG_SECURE "$FIRM_DIR" "$WORK_DIR/services"
@@ -427,9 +414,7 @@ jobs:
               PATCH_SECURE_FOLDER "$FIRM_DIR" "$WORK_DIR/services"
           fi
 
-          if [ "$PATCH_KNOX_GUARD" = "True" ]; then
-              PATCH_KNOX_GUARD "$WORK_DIR/services"
-          fi
+          PATCH_KNOX_GUARD "$WORK_DIR/services"
 
           if [ "$ADD_CHINA_SMART_MANAGER" = "True" ] || [ "$ADD_SAMSUNG_FLAGSHIP_APPS" = "True" ]; then
               PATCH_APK_SHARED_USER_ID_VERIFICATION "$FIRM_DIR" "$WORK_DIR/services"

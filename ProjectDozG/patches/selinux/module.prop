@@ -1,0 +1,4 @@
+id=selinux
+name=SELinux fix
+author=salvogiangri, Dai-doz
+description=Removes unsupported sepolicy entries.

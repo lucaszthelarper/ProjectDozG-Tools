@@ -1,0 +1,4 @@
+id=hals_32bit
+name=32-bit HAL support
+author=Dai-doz
+description=Adds 32-bit HAL support for 64-bit only ROMs.

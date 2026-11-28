@@ -1,0 +1,4 @@
+id=security
+name=Security and encryption patch
+author=ianmacd, Dai-doz
+description=Disables FRP, FBE, FDE, stock recovery restoration and TLC ICC.

@@ -1,0 +1,4 @@
+id=ssrm
+name=SSRM patch
+author=salvogiangri, Dai-doz
+description=Replaces DVFS and SIOP policy names with the stock device values.

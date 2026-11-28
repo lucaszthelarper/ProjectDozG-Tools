@@ -1,0 +1,4 @@
+id=private_share
+name=Private Share patch
+author=Dai-doz
+description=Disables integrity verification for Private Share.

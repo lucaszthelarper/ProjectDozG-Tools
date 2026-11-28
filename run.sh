@@ -15,7 +15,7 @@ export OUTPUT_FILESYSTEM="$4"
 export FIRM_DIR="$(pwd)/FW/$TARGET_DEVICE"
 export OUT_DIR="$(pwd)/OUT"
 export WORK_DIR="$(pwd)/WORK"
-export APKTOOL="$(pwd)/bin/java/apktool.jar"
+export APKTOOL="$(pwd)/external-bin/java/apktool.jar"
 export DEVICES_DIR="$(pwd)/platform"
 
 # Source

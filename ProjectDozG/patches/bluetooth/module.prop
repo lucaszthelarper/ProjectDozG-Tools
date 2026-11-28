@@ -1,0 +1,4 @@
+id=bluetooth
+name=Bluetooth patches
+author=duhansysl, 3arthur6, Dai-doz
+description=Patches libbluetooth_jni.so and ships MediaTek Bluetooth APEX blobs.
